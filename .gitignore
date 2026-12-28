@@ -13,6 +13,10 @@ dist-ssr
 build
 .react-router
 *.local
+.env
+.env.*
+!.env.example
+/.spotify.local/
 
 # Editor directories and files
 .vscode/*

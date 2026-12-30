@@ -3,7 +3,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { createSpotifyHandler } from "../api/spotify.js";
+import { createServer } from "node:http";
+import spotify, { createSpotifyHandler } from "../api/spotify.js";
 import { createSpotifyMiddleware } from "../server/spotify.js";
 
 const env = {
@@ -12,6 +13,19 @@ const env = {
   SPOTIFY_REFRESH_TOKEN: "fake-seed",
 };
 const request = () => new Request("https://example.test/api/spotify");
+
+test("Vercel default export finishes the Node HTTP response", async (t) => {
+  const server = createServer(spotify);
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const response = await fetch(`http://127.0.0.1:${server.address().port}/api/spotify`, {
+    method: "POST",
+    signal: AbortSignal.timeout(2000),
+  });
+  assert.equal(response.status, 405);
+  assert.equal(response.headers.get("allow"), "GET");
+  assert.equal((await response.json()).status, "method_not_allowed");
+});
 
 test("invalid app credentials are diagnosed only in server logs", async (t) => {
   const warnings = t.mock.method(console, "warn", () => {});

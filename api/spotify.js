@@ -50,4 +50,10 @@ export function createSpotifyHandler(env) {
   };
 }
 
-export default createSpotifyHandler(process.env);
+const handleSpotify = createSpotifyHandler(process.env);
+
+export default async function spotify(req, res) {
+  const response = await handleSpotify(req);
+  res.writeHead(response.status, Object.fromEntries(response.headers));
+  res.end(await response.text());
+}

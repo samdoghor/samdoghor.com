@@ -1,6 +1,6 @@
 {
   "outputDirectory": "build/client",
-  "rewrites": [{ "source": "/(.*)", "destination": "/__spa-fallback.html" }],
+  "rewrites": [{ "source": "/((?!api(?:/|$)).*)", "destination": "/__spa-fallback.html" }],
   "redirects": [
     {
       "source": "/(.*)",

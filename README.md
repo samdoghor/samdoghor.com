@@ -12,6 +12,14 @@ This is my personal portfolio/website
 
 Built with [Vite-React](https://vitejs.dev/), [TailwindCSS](https://tailwindcss.com/) and hosted frontend, backend & Database with [Vercel](https://vercel.com/).
 
+## Spotify setup
+
+Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in `.env.local` and run `npm run dev`. Register `http://127.0.0.1:3000/api/spotify/callback` in your Spotify app, then open `http://127.0.0.1:3000/api/spotify/authorize` and approve access.
+
+In Vercel Production, set the same two variables plus `SPOTIFY_REFRESH_TOKEN` from the `refreshToken` field in `.spotify.local/tokens.json`. Keep all three server-side and redeploy after changing them. Use a separate Spotify grant for ongoing local use.
+
+Production caches playback and tokens in memory per function instance. A warm instance can use a rotated token, but a cold start uses the configured token. If Spotify rotates, expires, or revokes the token, authorize again locally, replace `SPOTIFY_REFRESH_TOKEN` in Vercel, and redeploy. The rotation notice in the Vercel logs contains no credentials.
+
 ## Marketplace setup
 
 Marketplace files are kept in a private S3 bucket and are never placed in `public/`, Git, or the browser bundle. The included Vercel functions verify Paystack payments and return a presigned S3 URL that expires after 15 minutes.

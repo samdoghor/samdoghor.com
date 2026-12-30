@@ -79,7 +79,9 @@ const SpotifySection = () => {
     unconfigured: "Listening data is not configured yet.",
     authorization_required: "Spotify authorization is required.",
     unavailable: "Spotify listening data is temporarily unavailable.",
-    partial: "Some Spotify listening data is temporarily unavailable.",
+    partial: featured
+      ? "Some Spotify listening data is temporarily unavailable."
+      : "Spotify listening data is temporarily unavailable.",
   };
   const message = messages[data.status] || (!featured ? "No recent tracks available." : "");
 
